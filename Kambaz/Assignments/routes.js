@@ -3,41 +3,43 @@ import AssignmentsDao from "./dao.js";
 export default function AssignmentsRoutes(app, db) {
   const dao = AssignmentsDao(db);
 
-  const findAssignmentsForCourse = (req, res) => {
+  const findAssignmentsForCourse = async (req, res) => {
     const { cid } = req.params;
-    res.json(dao.findAssignmentsForCourse(cid));
+    const assignments = await dao.findAssignmentsForCourse(cid);
+    res.json(assignments);
   };
 
-  const findAssignmentById = (req, res) => {
+  const findAssignmentById = async (req, res) => {
     const { aid } = req.params;
-    res.json(dao.findAssignmentById(aid));
-  };
-
-  const createAssignment = (req, res) => {
-    const assignment = dao.createAssignment(req.body);
+    const assignment = await dao.findAssignmentById(aid);
     res.json(assignment);
   };
 
-  const createAssignmentForCourse = (req, res) => {
+  const createAssignment = async (req, res) => {
+    const assignment = await dao.createAssignment(req.body);
+    res.json(assignment);
+  };
+
+  const createAssignmentForCourse = async (req, res) => {
     const { cid } = req.params;
     const assignment = {
       ...req.body,
       course: cid,
     };
-    const newAssignment = dao.createAssignment(assignment);
+    const newAssignment = await dao.createAssignment(assignment);
     res.send(newAssignment);
   };
 
-  const updateAssignment = (req, res) => {
+  const updateAssignment = async (req, res) => {
     const { aid } = req.params;
-    const updated = dao.updateAssignment(aid, req.body);
-    res.json(updated);
+    const status = await dao.updateAssignment(aid, req.body);
+    res.json(status);
   };
 
-  const deleteAssignment = (req, res) => {
+  const deleteAssignment = async (req, res) => {
     const { aid } = req.params;
-    dao.deleteAssignment(aid);
-    res.sendStatus(200);
+    const status = await dao.deleteAssignment(aid);
+    res.json(status);
   };
 
   app.get("/api/courses/:cid/assignments", findAssignmentsForCourse);
@@ -47,4 +49,3 @@ export default function AssignmentsRoutes(app, db) {
   app.put("/api/assignments/:aid", updateAssignment);
   app.delete("/api/assignments/:aid", deleteAssignment);
 }
-
