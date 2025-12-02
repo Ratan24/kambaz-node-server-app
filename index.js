@@ -13,7 +13,7 @@ import AssignmentsRoutes from "./Kambaz/Assignments/routes.js";
 import EnrollmentsRoutes from "./Kambaz/Enrollments/routes.js";
 
 
-const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz"
+const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING
 mongoose.connect(CONNECTION_STRING);
 const app = express();
 app.use(cors({
@@ -27,7 +27,7 @@ const sessionOptions = {
   saveUninitialized: false,
 };
 
-if (process.env.SERVER_ENV !== "development") {
+if (process.env.SERVER_ENV === "production") {
   sessionOptions.proxy = true;
   sessionOptions.cookie = {
     sameSite: "none",
